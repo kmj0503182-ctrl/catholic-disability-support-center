@@ -1,0 +1,92 @@
+-- 장애학생지원센터 업무 보드 스키마 (추가 전용 변경만 허용)
+CREATE TABLE IF NOT EXISTS settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token TEXT PRIMARY KEY,
+  member TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS tasks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  code TEXT NOT NULL DEFAULT '',
+  kind TEXT NOT NULL DEFAULT '수시',
+  title TEXT NOT NULL,
+  assigner TEXT NOT NULL DEFAULT '',
+  owner TEXT NOT NULL DEFAULT '미배정',
+  dept TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT '예정',
+  priority TEXT NOT NULL DEFAULT '보통',
+  start_date TEXT NOT NULL DEFAULT '',
+  due_date TEXT NOT NULL DEFAULT '',
+  next_step TEXT NOT NULL DEFAULT '',
+  result_link TEXT NOT NULL DEFAULT '',
+  report_note TEXT NOT NULL DEFAULT '',
+  review_comment TEXT NOT NULL DEFAULT '',
+  requested_at TEXT NOT NULL DEFAULT '',
+  reviewed_by TEXT NOT NULL DEFAULT '',
+  note TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT '',
+  updated_at TEXT NOT NULL DEFAULT '',
+  updated_by TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS activity (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  at TEXT NOT NULL,
+  member TEXT NOT NULL,
+  task_id INTEGER,
+  action TEXT NOT NULL,
+  detail TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS meetings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  date TEXT NOT NULL,
+  attendees TEXT NOT NULL DEFAULT '',
+  agenda TEXT NOT NULL DEFAULT '',
+  decisions TEXT NOT NULL DEFAULT '',
+  created_by TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS requests (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  received_at TEXT NOT NULL DEFAULT '',
+  channel TEXT NOT NULL DEFAULT '',
+  place TEXT NOT NULL DEFAULT '',
+  content TEXT NOT NULL,
+  urgency TEXT NOT NULL DEFAULT '보통',
+  route TEXT NOT NULL DEFAULT '센터 즉시 처리',
+  dept TEXT NOT NULL DEFAULT '',
+  owner TEXT NOT NULL DEFAULT '미배정',
+  status TEXT NOT NULL DEFAULT '접수',
+  action TEXT NOT NULL DEFAULT '',
+  replied INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT '',
+  updated_at TEXT NOT NULL DEFAULT '',
+  updated_by TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS facilities (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  building TEXT NOT NULL,
+  surveyor TEXT NOT NULL DEFAULT '미배정',
+  status TEXT NOT NULL DEFAULT '미착수',
+  improve_count INTEGER,
+  external_count INTEGER,
+  note TEXT NOT NULL DEFAULT '',
+  updated_at TEXT NOT NULL DEFAULT '',
+  updated_by TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS links (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  category TEXT NOT NULL DEFAULT '기타',
+  title TEXT NOT NULL,
+  url TEXT NOT NULL,
+  note TEXT NOT NULL DEFAULT ''
+);
