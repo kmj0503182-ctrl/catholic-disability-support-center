@@ -1,3 +1,4 @@
+import { DEMO_BLOCK_MESSAGE, IS_DEMO } from "../../lib/demo";
 import { useEffect, useRef, type ReactNode } from "react";
 
 const STATUS_META: Record<string, { icon: string; tone: string }> = {
@@ -150,6 +151,7 @@ export function errText(e: unknown): string {
   if (msg.includes("ALREADY_CONFIGURED")) return "이미 비밀번호가 설정되어 있습니다.";
   if (msg.includes("DB_NOT_READY")) return "저장소가 아직 준비되지 않았습니다.";
   if (msg.includes("TOO_MANY")) return "같은 학번으로 짧은 시간에 여러 번 접수했습니다. 잠시 뒤 다시 시도해 주세요.";
+  if (IS_DEMO) return DEMO_BLOCK_MESSAGE;
   return "저장하지 못했습니다. 입력 내용을 확인하고 다시 시도해 주세요.";
 }
 
