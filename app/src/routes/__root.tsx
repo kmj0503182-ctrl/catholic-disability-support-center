@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { DemoBanner } from "../lib/DemoBanner";
 import appCss from "../styles.css?url";
 import boardCss from "../board.css?url";
 import studentCss from "../student.css?url";
@@ -195,6 +196,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <DemoBanner realUrl="https://catholic-disability-support-center.kmj0503182.workers.dev/" />
     </QueryClientProvider>
   );
 }

@@ -17,6 +17,7 @@ jobs:
         working-directory: app
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      DEMO_D1_NAME: catholic-disability-support-center-demo-db
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '4aa6ed7c0af80548e4117d000e9add36' }}
       D1_NAME: catholic-disability-support-center-db
     steps:
@@ -52,3 +53,24 @@ jobs:
 
       - name: Deploy
         run: bunx wrangler@4 deploy
+
+      - name: Build demo version (둘러보기)
+        run: VITE_DEMO_MODE=1 bun run build
+
+      - name: Prepare demo D1 database
+        run: |
+          ID=$(bunx wrangler@4 d1 list --json | jq -r --arg n "$DEMO_D1_NAME" '.[] | select(.name==$n) | .uuid' | head -n1)
+          if [ -z "$ID" ]; then
+            bunx wrangler@4 d1 create "$DEMO_D1_NAME"
+            ID=$(bunx wrangler@4 d1 list --json | jq -r --arg n "$DEMO_D1_NAME" '.[] | select(.name==$n) | .uuid' | head -n1)
+          fi
+          echo "Demo D1 database: $ID"
+          sed -i "s/11111111-1111-1111-1111-111111111111/$ID/" wrangler.jsonc
+
+      - name: Apply demo migrations and sample data
+        run: |
+          bunx wrangler@4 d1 migrations apply DB --remote --env demo
+          bunx wrangler@4 d1 execute DB --remote --env demo --file demo/seed.sql
+
+      - name: Deploy demo
+        run: bunx wrangler@4 deploy --env demo

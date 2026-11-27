@@ -1,9 +1,10 @@
 import { bindings } from "./bindings.server";
+import { guardDb } from "./demo-db.server";
 
 export function db() {
   const { DB } = bindings();
   if (!DB) throw new Error("DB_NOT_READY");
-  return DB;
+  return guardDb(DB);
 }
 
 /** 서울 시간 기준 "YYYY-MM-DD HH:MM" */

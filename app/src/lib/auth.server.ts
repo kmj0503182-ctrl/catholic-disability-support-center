@@ -2,6 +2,7 @@ import { deleteCookie, getCookie, setCookie } from "@tanstack/react-start/server
 
 import { DEFAULT_ADMIN_MEMBERS, MEMBERS } from "./constants";
 import { db, nowKst } from "./db.server";
+import { IS_DEMO } from "./demo";
 
 export { MEMBERS };
 
@@ -67,6 +68,7 @@ async function verifySecret(kind: SecretKind, password: string): Promise<boolean
 }
 
 export async function isConfigured(): Promise<boolean> {
+  if (IS_DEMO) return true;
   return (await getSetting("pw_hash")) !== null;
 }
 export async function isAdminConfigured(): Promise<boolean> {
@@ -120,6 +122,8 @@ export async function createSession(member: string, isAdmin = false) {
 export type Session = { member: string; isAdmin: boolean };
 
 export async function currentSession(): Promise<Session | null> {
+  // 체험판: 로그인 없이 예시 팀원(관리자)으로 둘러봅니다.
+  if (IS_DEMO) return { member: "김민주", isAdmin: true };
   const token = getCookie(COOKIE);
   if (!token) return null;
   const row = await db()

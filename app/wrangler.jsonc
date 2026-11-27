@@ -11,5 +11,15 @@
   // D1 데이터베이스. 배포 워크플로가 실제 database_id를 자동으로 채웁니다.
   "d1_databases": [
     { "binding": "DB", "database_name": "catholic-disability-support-center-db", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
-  ]
+  ],
+  // 둘러보기(체험판): 예시 데이터만 담긴 별도 데이터베이스와 주소를 씁니다.
+  "env": {
+    "demo": {
+      "name": "catholic-disability-support-center-demo",
+      "vars": { "HF_ENV": "production", "APP_SLUG": "catholic-disability-support-center", "DEMO_MODE": "1" },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "catholic-disability-support-center-demo-db", "database_id": "11111111-1111-1111-1111-111111111111", "migrations_dir": "migrations" }
+      ]
+    }
+  }
 }

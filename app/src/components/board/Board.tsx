@@ -179,6 +179,13 @@ function Gate({
             {busy ? "확인 중…" : configured ? "들어가기" : "비밀번호 정하고 시작하기"}
           </button>
         </form>
+        <a
+          className="btn-enter"
+          href="https://catholic-disability-support-center-demo.kmj0503182.workers.dev/board"
+          style={{ display: "block", marginTop: 10, textAlign: "center", background: "transparent", color: "inherit", border: "1px solid currentColor", textDecoration: "none" }}
+        >
+          로그인 없이 둘러보기 (예시 데이터)
+        </a>
       </div>
     </main>
   );
