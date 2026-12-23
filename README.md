@@ -1,25 +1,36 @@
-# catholic-disability-support-center — Cloudflare 배포 안내
+# 센터 업무 보드
 
-힉스필드에서 독립한 버전입니다. `main` 브랜치에 푸시하면 GitHub Actions가 Cloudflare Workers에 자동 배포합니다.
-앱 코드는 `app/` 폴더에 있습니다.
+가톨릭대학교 장애학생지원센터 구성원이 **과제, 보고, 확인, 회의록을 한곳에서 공유하는** 내부 업무 보드입니다.
+학생이 로그인 없이 요청을 남기는 접수 화면도 함께 있습니다.
 
-## 처음 한 번만: 자동 배포 준비
+- 바로가기: https://catholic-disability-support-center.kmj0503182.workers.dev/ (업무 보드는 팀 비밀번호 필요)
+- 둘러보기(예시 데이터, 저장 안 됨): https://catholic-disability-support-center-demo.kmj0503182.workers.dev/
 
-1. **Cloudflare 가입** (무료): https://dash.cloudflare.com/sign-up — 가입 후 **Workers & Pages**를 한 번 열어 `xxx.workers.dev` 주소를 만들어 두세요.
-2. **Account ID**: 이미 배포 설정에 들어 있습니다 (`4aa6ed7c0af80548e4117d000e9add36`). 따로 등록하지 않아도 됩니다.
-3. **API 토큰 만들기**: https://dash.cloudflare.com/profile/api-tokens → Create Token → **Edit Cloudflare Workers** 템플릿 → *Permissions*에 `Account / D1 / Edit` 추가 → Create.
-   (작은 책방 때 만든 토큰이 있으면 그대로 써도 됩니다.)
-4. **깃허브에 등록**: 이 저장소 → Settings → Secrets and variables → Actions → New repository secret
+## 주요 기능
 
-   | 이름 | 값 | 필요 여부 |
-   |---|---|---|
-   | `CLOUDFLARE_API_TOKEN` | 3번 토큰 | 필수 |
+**학생 요청 접수**
+- 로그인 없이 요청을 남기면 업무 보드에 긴급도 순으로 표시
 
+**업무 보드 (센터 구성원용)**
+- 홈: 과제 현황, 마감, 내 과제를 한눈에 보기
+- 과제와 확인함: 진행 상태를 옮기고, 확인이나 보완을 요청
+- 회의록, 요청함, 시설 조사, 주간 보고, 자료실
+- 관리자: 권한 관리, 휴지통 복원, 엑셀 백업
 
-5. **Actions** 탭 → *Deploy to Cloudflare* → **Run workflow**. 끝나면 `https://catholic-disability-support-center.<내 이름>.workers.dev`에서 열립니다.
-데이터베이스는 첫 배포 때 자동으로 만들어지고, `app/migrations`의 표 구조가 적용됩니다.
+**방학·학기 일정 캘린더** (`/vacation/`)
+- 센터 구성원의 근무 일정을 보는 별도 페이지
 
-## 커서에서 고치기
+## 사용 방법
+
+- **학생**: 첫 화면에서 요청 접수를 골라 내용을 남깁니다. 급한 일은 센터에도 직접 연락해 주세요.
+- **센터 구성원**: 업무 보드를 골라 이름을 선택하고 팀 비밀번호로 들어갑니다.
+
+## 사용 기술
+
+- 화면·서버: React 19, TypeScript, TanStack Start, Tailwind CSS
+- 데이터베이스·배포: Cloudflare D1, Cloudflare Workers, GitHub Actions
+
+## 개발과 배포
 
 ```bash
 cd app
@@ -27,3 +38,10 @@ bun install
 bun run dev        # 로컬 미리보기
 bun run typecheck  # 올리기 전 오류 확인
 ```
+
+`main` 브랜치에 푸시하면 GitHub Actions가 Cloudflare Workers에 자동 배포합니다. 처음 준비하는 방법은 [DEPLOY.md](./DEPLOY.md)에 있습니다.
+
+## 만든 사람
+
+김민주 · 가톨릭대학교 사회복지학과 ([GitHub](https://github.com/kmj0503182-ctrl))
+장애학생지원센터 직무인턴으로 활동하며 만들었습니다.
